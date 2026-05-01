@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2cm;
+    @bottom-center { content: "天机命理 - 第 " counter(page) " 页"; font-size: 9px; color: #999; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+  }
+  .header {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 3px double #c9a96e;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 28px;
+    color: #8b6914;
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    color: #999;
+  }
+  .section {
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #8b6914;
+    border-left: 4px solid #c9a96e;
+    padding-left: 10px;
+    margin-bottom: 12px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #faf7f2;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e8dcc8;
+  }
+  .info-item { font-size: 12px; }
+  .info-label { color: #999; }
+  .info-value { color: #333; font-weight: bold; }
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 12px;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .pillar {
+    background: #faf7f2;
+    border: 2px solid #c9a96e;
+    border-radius: 12px;
+    padding: 16px 8px;
+  }
+  .pillar-label { font-size: 11px; color: #999; margin-bottom: 8px; }
+  .pillar-gan {
+    font-size: 32px;
+    font-weight: bold;
+    color: #b8860b;
+    line-height: 1.2;
+  }
+  .pillar-zhi {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.2;
+  }
+  .pillar-wx { font-size: 11px; color: #666; margin-top: 4px; }
+  .pillar-ss { font-size: 11px; color: #7b68ee; margin-top: 2px; }
+  .pillar-ny { font-size: 10px; color: #999; margin-top: 2px; }
+  .wuxing-bar {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  .wx-item { text-align: center; width: 60px; }
+  .wx-name { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  .wx-count { font-size: 20px; font-weight: bold; }
+  .wx-bar { height: 60px; display: flex; align-items: flex-end; justify-content: center; margin: 4px 0; }
+  .wx-bar-inner { width: 30px; border-radius: 4px 4px 0 0; }
+  .wx-gold .wx-name, .wx-gold .wx-count { color: #b8860b; }
+  .wx-gold .wx-bar-inner { background: #b8860b; }
+  .wx-wood .wx-name, .wx-wood .wx-count { color: #228b22; }
+  .wx-wood .wx-bar-inner { background: #228b22; }
+  .wx-water .wx-name, .wx-water .wx-count { color: #4169e1; }
+  .wx-water .wx-bar-inner { background: #4169e1; }
+  .wx-fire .wx-name, .wx-fire .wx-count { color: #dc143c; }
+  .wx-fire .wx-bar-inner { background: #dc143c; }
+  .wx-earth .wx-name, .wx-earth .wx-count { color: #8b4513; }
+  .wx-earth .wx-bar-inner { background: #8b4513; }
+  .dayun-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .dayun-item {
+    text-align: center;
+    background: #faf7f2;
+    border: 1px solid #e8dcc8;
+    border-radius: 8px;
+    padding: 10px 4px;
+  }
+  .dayun-age { font-size: 10px; color: #999; }
+  .dayun-gan { font-size: 22px; font-weight: bold; color: #b8860b; }
+  .dayun-zhi { font-size: 22px; font-weight: bold; color: #333; }
+  .dayun-year { font-size: 10px; color: #666; }
+  .shensha-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .shensha-tag {
+    background: #f0e6ff;
+    color: #7b68ee;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 11px;
+  }
+  .analysis {
+    background: #faf7f2;
+    border: 1px solid #e8dcc8;
+    border-radius: 8px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-size: 12px;
+    line-height: 2;
+  }
+  .kline-note {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 11px;
+    color: #666;
+    margin-top: 12px;
+  }
+  .disclaimer {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    font-size: 10px;
+    color: #999;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  table th {
+    background: #c9a96e;
+    color: white;
+    padding: 8px;
+    text-align: center;
+  }
+  table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+  }
+  table tr:nth-child(even) { background: #faf7f2; }
+  .up { color: #dc143c; }
+  .down { color: #228b22; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>天 机 命 理</h1>
+  <div class="subtitle">八字命理综合分析报告</div>
+</div>
+
+<!-- 基本信息 -->
+<div class="section">
+  <div class="section-title">基本信息</div>
+  <div class="info-grid">
+    <div class="info-item"><span class="info-label">出生时间：</span><span class="info-value">{{ bazi.input.birth_time }}</span></div>
+    <div class="info-item"><span class="info-label">真太阳时：</span><span class="info-value">{{ bazi.input.true_solar_time }}</span></div>
+    <div class="info-item"><span class="info-label">出生地点：</span><span class="info-value">{{ bazi.input.city or '未指定' }}</span></div>
+    <div class="info-item"><span class="info-label">性　　别：</span><span class="info-value">{{ bazi.input.gender }}</span></div>
+  </div>
+</div>
+
+<!-- 四柱排盘 -->
+<div class="section">
+  <div class="section-title">四柱排盘</div>
+  <div class="pillars">
+    {% for col in [
+      ("年柱", bazi.si_zhu.year, bazi.shi_shen.year, bazi.na_yin.year),
+      ("月柱", bazi.si_zhu.month, bazi.shi_shen.month, bazi.na_yin.month),
+      ("日柱", bazi.si_zhu.day, bazi.shi_shen.day, bazi.na_yin.day),
+      ("时柱", bazi.si_zhu.hour, bazi.shi_shen.hour, bazi.na_yin.hour)
+    ] %}
+    <div class="pillar">
+      <div class="pillar-label">{{ col[0] }}</div>
+      <div class="pillar-gan">{{ col[1].gan }}</div>
+      <div class="pillar-zhi">{{ col[1].zhi }}</div>
+      <div class="pillar-wx">{{ col[1].gan_wx }} {{ col[1].zhi_wx }}</div>
+      <div class="pillar-ss">{{ col[2] }}</div>
+      <div class="pillar-ny">{{ col[3] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- 五行统计 -->
+<div class="section">
+  <div class="section-title">五行统计</div>
+  <div class="wuxing-bar">
+    {% for wx, cls in [("金","gold"),("木","wood"),("水","water"),("火","fire"),("土","earth")] %}
+    <div class="wx-item wx-{{ cls }}">
+      <div class="wx-name">{{ wx }}</div>
+      <div class="wx-bar"><div class="wx-bar-inner" style="height: {{ bazi.wu_xing[wx] * 20 }}px;"></div></div>
+      <div class="wx-count">{{ bazi.wu_xing[wx] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- 大运 -->
+<div class="section">
+  <div class="section-title">大运</div>
+  <div class="dayun-grid">
+    {% for dy in bazi.da_yun %}
+    <div class="dayun-item">
+      <div class="dayun-age">{{ dy.起始年龄 }}-{{ dy.结束年龄 }}岁</div>
+      <div class="dayun-gan">{{ dy.天干 }}</div>
+      <div class="dayun-zhi">{{ dy.地支 }}</div>
+      <div class="dayun-year">{{ dy.起始年 }}-{{ dy.结束年 }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- 神煞 -->
+{% if bazi.shen_sha %}
+<div class="section">
+  <div class="section-title">神煞</div>
+  <div class="shensha-list">
+    {% for ss in bazi.shen_sha %}
+    <span class="shensha-tag">{{ ss.name }}（{{ ss.位置 }}·{{ ss.地支 }}）</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- 运势K线 -->
+{% if kline %}
+<div class="section">
+  <div class="section-title">运势K线数据</div>
+  <table>
+    <tr><th>年份</th><th>运势指数</th><th>趋势</th><th>波动</th></tr>
+    {% for k in kline[:20] %}
+    <tr>
+      <td>{{ k.date }}</td>
+      <td><strong>{{ k.score }}</strong></td>
+      <td class="{{ 'up' if k.is_up else 'down' }}">{{ '上升' if k.is_up else '下降' }}</td>
+      <td>{{ k.low }}-{{ k.high }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="kline-note">
+    运势指数说明：基于大运(40%)、流年(35%)、流月(15%)、神煞(10%)综合计算，范围0-100。红色=上升，绿色=下降。
+  </div>
+</div>
+{% endif %}
+
+<!-- AI分析 -->
+{% if analysis %}
+<div class="section">
+  <div class="section-title">AI智能分析</div>
+  <div class="analysis">{{ analysis }}</div>
+</div>
+{% endif %}
+
+<div class="disclaimer">
+  本报告由天机命理AI系统生成，仅供参考。命理分析基于传统命理学理论，不构成任何人生决策建议。<br>
+  生成时间：{{ generated_at }} | 天机命理 - AI命理分析平台
+</div>
+
+</body>
+</html>
